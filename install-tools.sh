@@ -59,6 +59,7 @@ echo " 43 - k9s (Kubernetes CLI) 👀"
 echo " 44 - Helm (Kubernetes Package Manager) ⛵"
 echo " 45 - Minikube (Kubernetes in Docker) 🐶"
 echo " 46 - KIND (Kubernetes in Docker) 🐶"
+echo " 47 - Velero (Kubernetes Backup and Restore) 📦"
 echo ""
 echo -e "${YELLOW}Other Tools:${NC}"
 echo " 50 - Ansible (Automation Tool) 📜"
@@ -904,7 +905,12 @@ EOF
         echo -e "\n${YELLOW}Para interagir com o cluster, use: kubectl get nodes${NC}"
     fi
 }
-
+install_velero() {
+    echo -e "${GREEN}Instalando Velero...${NC}"
+    curl -LO https://github.com/vmware-tanzu/velero/releases/download/v1.13.2/velero-v1.13.2-linux-amd64.tar.gz
+    tar zxvf velero-v1.13.2-linux-amd64.tar.gz
+    sudo mv velero-v1.13.2-linux-amd64/velero /usr/local/bin/velero
+}
 
 install_all_kubernetes() {
     echo -e "${GREEN}Instalando todas as ferramentas Kubernetes...${NC}"
@@ -916,6 +922,7 @@ install_all_kubernetes() {
     install_helm
     install_minikube
     install_kind
+    install_velero
     echo -e "${GREEN}Todas as ferramentas Kubernetes foram instaladas!${NC}"
 }
 #----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1372,6 +1379,7 @@ case $tool_choice in
     44) install_helm ;;
     45) install_minikube ;;
     46) install_kind ;;
+    47) install_velero ;;
     
     # Other Tools
     50) install_ansible ;;
